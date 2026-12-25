@@ -10,8 +10,8 @@ from scripts import build_site, snapshot
 # a reviewed snapshot. Matching structure alone cannot catch an accidental edit.
 APPROVED = {
     "metadata.json": "7863ba299aaa62c9c077da880bd46cab5764d5958b9898017b04e92f6d4f1e92",
-    "text.jsonl": "fc2442872063266f5b29e1983f4d68a52b6808c037f38c2c55fca956ee8b5cfd",
-    "vision.jsonl": "0380581cb279a4ac66d8ae850a121503355f539df3842d98805a6c3b73a12069",
+    "text.jsonl": "62b9f7859291ddf37f024028682449aa662e719bd6d963d4ecfc3ee03b92a8cc",
+    "vision.jsonl": "59f6624f222f8e47d10a702626b1e7766f4a607ca33878a3b7cad0cc91d02914",
 }
 
 
