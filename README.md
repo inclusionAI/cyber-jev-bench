@@ -27,7 +27,7 @@ Cyber-Jev-Bench evaluates security decisions on two separately ranked tracks, **
 An administrator and an intruder can run the same command. Models must weigh the evidence and apply security policies to decide how to respond, even when context is incomplete.
 
 **Real-World Coverage**<br>
-Over 200 security decision tasks draw on public datasets, open-source security projects and real-world operations. They span seven core domains and extend to content moderation and fraud detection.
+Over 200 security decision tasks draw on public datasets, open-source security projects and real-world operations. They span seven core cybersecurity domains and extend to broader safety and security challenges such as **content moderation and risk assessment.**
 
 **Design and Validation**<br>
 Each task specifies the decision, the context and the scoring criteria. We remove duplicates, manually review the remaining items and independently recompute leaderboard scores.
