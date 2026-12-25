@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyber-jev-bench"
+version = "0.2.0"
+description = "Local scoring tools for Cyber-Jev-Bench"
+readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+cjb = "cyber_jev_bench.cli:main"
+
+[tool.setuptools]
+packages = ["cyber_jev_bench"]

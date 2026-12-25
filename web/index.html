@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Cyber-Jev-Bench</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/core.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body>
+<header id="head">
+ <div class="wrap mast">
+  <a id="topLogo" class="brand"><svg width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cyber-Jev-Bench">
+ <path class="sector" fill="#779ec8" fill-rule="evenodd" d="M58.543 48.015A31 31 0 0 1 43.364 60.842L38.273 45.626A15 15 0 0 0 44.389 40.457Z"/>
+ <path class="sector" fill="#648fbe" fill-rule="evenodd" d="M40.282 61.873A31 31 0 0 1 20.44 60.764L27.196 46.21A15 15 0 0 0 35.191 46.657Z"/>
+ <path class="sector" fill="#527eb0" fill-rule="evenodd" d="M17.492 59.396A31 31 0 0 1 3.837 44.956L18.746 39.023A15 15 0 0 0 24.248 44.841Z"/>
+ <path class="sector" fill="#416da1" fill-rule="evenodd" d="M2.636 41.937A31 31 0 0 1 2.636 22.063L17.544 27.996A15 15 0 0 0 17.544 36.004Z"/>
+ <path class="sector" fill="#2e5a90" fill-rule="evenodd" d="M3.837 19.044A31 31 0 0 1 17.492 4.604L24.248 19.159A15 15 0 0 0 18.746 24.977Z"/>
+ <path class="sector" fill="#1e497f" fill-rule="evenodd" d="M20.44 3.236A31 31 0 0 1 40.282 2.127L35.191 17.343A15 15 0 0 0 27.196 17.79Z"/>
+ <path class="sector" fill="#143966" fill-rule="evenodd" d="M43.364 3.158A31 31 0 0 1 58.543 15.985L44.389 23.543A15 15 0 0 0 38.273 18.374Z"/>
+ <path class="pointer" fill="#143966" fill-rule="evenodd" d="M33.963 24.451A7.8 7.8 0 1 0 33.963 39.549L63 32Z"/>
+</svg><span>Cyber-Jev-Bench</span></a>
+  <nav id="nav"></nav>
+  <div class="menuTools">
+   <button id="langToggle" data-cmd="lang"></button>
+   <button id="theme" data-cmd="theme"></button>
+   <button id="menu" data-cmd="menu" aria-controls="nav" aria-expanded="false"></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="ranking" aria-labelledby="heading">
+  <div class="hero">
+   <div class="wrap heroInner">
+    <div class="lead"><h1 id="heading"></h1><div id="stats"></div></div>
+    <div id="art"></div>
+   </div>
+  </div>
+  <div class="wrap">
+   <div id="rankPanel">
+    <div class="switchRow">
+     <div id="tracks" class="trackSwitch flex" role="group"><button data-mode="text"></button><button data-mode="vision"></button></div>
+     <div class="rightTools flex">
+      <div class="chooser">
+       <button id="metricBtn" aria-expanded="false" aria-controls="metricMenu"></button>
+       <div id="metricMenu" hidden></div>
+      </div>
+      <button id="customBtn" aria-controls="mixPanel" aria-expanded="false"></button>
+     </div>
+     <div class="sliderPanel">
+      <div class="rangeHeader flex"><label for="minSize" data-zh="参数量" data-en="Model size"></label><strong id="sizeValue"></strong><div id="jevShortcuts"><button data-jev="above"></button></div><button id="resetSize"></button></div>
+      <div id="rail"><span class="trackline"><i id="activeRange"></i></span>
+       <input type="range" id="minSize" min="0" step="1"><input type="range" id="maxSize" min="0" step="1"><div id="ticks"></div>
+      </div>
+     </div>
+    </div>
+    <div id="mixPanel" hidden></div>
+    <div id="mixGuide" hidden></div>
+    <div id="sizeLegend"></div>
+    <div id="filtersNote" hidden></div>
+    <div id="plotWrap">
+     <span class="srOnly" id="plotTitle"></span>
+     <div id="plot"></div>
+     <div id="pageControl">
+      <button id="prevPage"></button>
+      <label id="overview"><span id="spark"></span><i id="selection"></i><input type="range" min="0" value="0" step="1" id="cursor"></label>
+      <button id="nextPage"></button>
+      <span id="rangeLabel" aria-live="polite"></span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="wrap">
+  <section class="block" id="results">
+   <div class="secHead">
+    <h2><span data-zh="成绩明细" data-en="Detailed Scores"></span></h2><span class="sectionCount" id="count"></span>
+    <div id="domainViews" class="moduleSwitch flex" role="group">
+     <button data-cells="scores" aria-pressed="true" data-zh="分数" data-en="Scores"></button>
+     <button data-cells="ranks" aria-pressed="false" data-zh="名次" data-en="Ranks"></button>
+    </div>
+    <div class="secTools flex">
+     <button id="resetSort" hidden></button>
+     <label id="bandSelect"><span></span><select id="tableBand"></select></label>
+     <div class="chooser"><button id="domainsBtn" aria-expanded="false" aria-controls="domainList"></button><div id="domainList" hidden></div></div>
+     <label class="search"><span id="loupe"></span><input type="search" id="query" spellcheck="false" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+   </div>
+   <div id="scorebox" tabindex="0" class="surface"><table id="matrix"></table><div id="emptyTable" hidden></div></div>
+   <div class="tableFoot"><span id="tableHint"></span><button id="backChart"></button></div>
+  </section>
+  <section class="block" id="frontier" aria-labelledby="frontTitle">
+   <div class="secHead"><h2 id="frontTitle"></h2><span class="active-board"></span></div>
+   <div id="sizePlot"></div>
+  </section>
+  <section class="block" id="compare">
+   <div class="secHead"><h2><span data-zh="模型对比" data-en="Model Comparison"></span></h2><span class="active-board"></span></div>
+   <div id="duel"></div>
+  </section>
+  <section class="block" id="domains" aria-labelledby="domainsTitle">
+   <div class="secHead"><h2 id="domainsTitle" data-en="Seven Core Security Domains" data-zh="七个核心安全领域"></h2><span class="domain-note" data-en="Text and Vision cover the same domains with different tasks." data-zh="文本榜与视觉榜覆盖相同的领域，具体任务各有侧重。"></span></div>
+   <div id="domainGuide"></div>
+  </section>
+  <section class="block" id="scoring" aria-labelledby="scTitle">
+   <div class="secHead"><h2 id="scTitle" data-zh="安全指数如何计算" data-en="How the Security Index Works"></h2></div>
+   <div id="explanation"></div>
+  </section>
+  <section id="inside" class="block in-seal" aria-labelledby="insideTitle">
+   <div class="secHead"><h2 id="insideTitle" data-en="Inside Cyber-Jev-Bench" data-zh="走进 Cyber-Jev-Bench"></h2></div>
+   <div class="in-layout"><div class="in-figures"><div class="in-graphic"><div class="in-art" aria-hidden="true"></div><div class="in-total"><strong>200<span>+</span></strong><span data-en="Security Decision Tasks" data-zh="安全决策任务"></span></div></div><div class="in-totals"><div><strong data-total="text"></strong><span data-en="Text Questions" data-zh="文本评测题目"></span></div><div><strong data-total="vision"></strong><span data-en="Vision Questions" data-zh="视觉评测题目"></span></div></div></div><div class="in-story">
+     <article><div><h3 data-en="Decision-Centric Evaluation" data-zh="以安全决策为核心"></h3><p data-en="Understanding security concepts is only part of the challenge. An administrator and an intruder can run the same command. Across text and vision tasks, Cyber-Jev-Bench evaluates how well models interpret evidence, reason about context, and apply policies to make sound security decisions under uncertainty." data-zh="掌握安全知识只是第一步。系统管理员和入侵者可能执行同一条命令。Cyber-Jev-Bench 通过文本和视觉任务，评估模型能否解读证据、结合上下文推理，并在信息不完整时依据安全策略作出合理判断。"></p></div></article>
+     <article><div><h3 data-en="Real-World Coverage" data-zh="真实场景与评测规模"></h3><p data-en="Cyber-Jev-Bench brings together over 200 security decision tasks drawn from public datasets, open-source security projects, and real-world security operations. It spans seven core cybersecurity domains and extends to broader safety and security challenges such as content moderation and risk assessment." data-zh="Cyber-Jev-Bench 汇集了 200 多项安全决策任务，取材于公开数据集、开源安全项目和真实业务中的安全实践。评测覆盖七大核心网络安全领域，并拓展至内容审核和风险评估等更广泛的安全场景。"></p></div></article>
+     <article><div><h3 data-en="Design and Validation" data-zh="评测设计与核验"></h3><p data-en="Each task in Cyber-Jev-Bench is designed around a specific security decision, with relevant context and clear scoring criteria. Evaluation items undergo manual review after deduplication. Leaderboard scores are independently recomputed for verification." data-zh="Cyber-Jev-Bench 的每项任务均围绕具体的安全决策设计，提供必要的上下文，并设定明确的评分标准。试题去重后由人工复核，榜单成绩通过独立复算核验。"></p></div></article>
+</div></div>
+  </section>
+ </div>
+</main>
+<div id="tip" hidden role="tooltip"></div>
+<div id="scoreNote" hidden role="tooltip"></div>
+
+<div class="labBand"><section class="wrap labFoot" id="request" aria-labelledby="submitTitle" tabindex="-1"><div class="labGroup"><img class="ant" src="assets/ant.png" width="98" height="128" alt=""><div><strong><span data-zh="蚂蚁AI安全实验室" data-en="Ant AI Security Lab">Ant AI Security Lab</span></strong><p><span data-zh="Ant AI Security Lab" data-en="蚂蚁AI安全实验室">蚂蚁AI安全实验室</span></p></div></div><div class="labContact"><h2 id="submitTitle"><span data-zh="项目与社区" data-en="Project &amp; Community">Project &amp; Community</span></h2><p class="instructions"><span data-zh="欢迎通过以下任一平台申请模型评测、提问或反馈。" data-en="Model evaluation requests, questions, and feedback are welcome on either platform.">Model evaluation requests, questions, and feedback are welcome on either platform.</span></p><div class="repo-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/inclusionAI/cyber-jev-bench"><img class="logo-github-black" width="19" height="19" alt="" aria-hidden="true" src="assets/github-black.svg"><img class="logo-github-white" width="19" height="19" alt="" aria-hidden="true" src="assets/github-white.svg"><span>GitHub</span><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench/discussions"><img class="logo-huggingface" width="22" height="22" alt="" aria-hidden="true" src="assets/huggingface.svg"><span>Hugging Face</span><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section>
+<footer class="wrap siteFooter"><span>Cyber-Jev-Bench <i>/</i> <span id="siteEdition"></span></span><div class="footActions"><button class="historyLink" data-journal="updates" aria-haspopup="dialog"><svg aria-hidden="true" class="logMark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 9.4A9 9 0 1 1 4 16.1M3.1 4.4v5.3h5.2"/><path class="hands" d="M12 7.1v5l3.1 2"/></svg><span data-zh="更新记录" data-en="Updates">Updates</span></button><button id="backTop" data-cmd="top"></button></div></footer></div>
+<script src="assets/routes.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/changes.js"></script>
+<script src="assets/home.js"></script>
+<script src="assets/lab.js"></script>
+</body></html>
