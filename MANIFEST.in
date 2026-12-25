@@ -4,6 +4,7 @@ include MANIFEST.in pyproject.toml LICENSE README.md
 include CONTRIBUTING.md LEGAL.md THIRD-PARTY-NOTICES.md
 include docs/README.zh-CN.md docs/DATA.md docs/LOCAL.md docs/RELEASE.md docs/SCORING.md
 include docs/assets/cyber-jev-bench-dark.svg docs/assets/cyber-jev-bench-light.svg
+include docs/assets/ant-ai-security-lab-en.svg docs/assets/ant-ai-security-lab-zh.svg
 include submissions/README.md
 
 include cyber_jev_bench/__init__.py cyber_jev_bench/__main__.py cyber_jev_bench/cli.py

@@ -7,6 +7,11 @@
 <h3 align="center">Cybersecurity Decision Benchmark</h3>
 
 <p align="center">
+  <img src="web/assets/ant.png" height="22" align="middle" alt="">&nbsp;
+  <img src="docs/assets/ant-ai-security-lab-en.svg" height="24" align="middle" alt="Ant AI Security Lab">
+</p>
+
+<p align="center">
   <a href="docs/README.zh-CN.md">简体中文</a> ·
   <a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench">Leaderboard</a> ·
   <a href="docs/SCORING.md">Scoring</a> ·
@@ -83,10 +88,3 @@ The two component scores are published for every entry. [Scoring and ranking](do
 The cyber-jev-bench source code (the leaderboard web interface, build and verification scripts, and offline scoring tools), project documentation, and published leaderboard aggregate results (including copies embedded in the website) are licensed under the [MIT + NO CLAUDE license (MITNC-1.0)](LICENSE). This source-available license permits use, modification, redistribution, local scoring, and citation of the aggregate results subject to its terms.
 
 This release grants no separate license for brand assets. Fonts and third-party icons retain their [own licenses](THIRD-PARTY-NOTICES.md).
-
----
-
-<p align="center">
-  <img src="web/assets/ant.png" height="48" alt=""><br>
-  <strong>Ant AI Security Lab · 蚂蚁AI安全实验室</strong>
-</p>

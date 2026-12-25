@@ -7,6 +7,11 @@
 <h3 align="center">网络安全决策评测基准</h3>
 
 <p align="center">
+  <img src="../web/assets/ant.png" height="22" align="middle" alt="">&nbsp;
+  <img src="assets/ant-ai-security-lab-zh.svg" height="24" align="middle" alt="蚂蚁AI安全实验室">
+</p>
+
+<p align="center">
   <a href="../README.md">English</a> ·
   <a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench">排行榜</a> ·
   <a href="SCORING.md">计分方法</a> ·
@@ -79,10 +84,3 @@ V1.0 先对各项任务的得分进行随机基线校正，再按领域汇总。
 cyber-jev-bench 的源代码（包括榜单网页界面、构建与验证脚本、离线计分工具）、项目文档和已发布的榜单汇总成绩（包括嵌入网站的副本）采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](../LICENSE)。在遵守该源码可用许可证条款的前提下，允许使用、修改、再分发、在本地计分及引用汇总成绩。
 
 本版本未对品牌标识另行授予使用许可。字体和第三方图标沿用[各自的许可条款](../THIRD-PARTY-NOTICES.md)。
-
----
-
-<p align="center">
-  <img src="../web/assets/ant.png" height="48" alt=""><br>
-  <strong>蚂蚁AI安全实验室 · Ant AI Security Lab</strong>
-</p>
