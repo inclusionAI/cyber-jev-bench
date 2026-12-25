@@ -9,7 +9,7 @@ from scripts import build_site, snapshot
 # Hashes cover the three public files only. Update these together when publishing
 # a reviewed snapshot. Matching structure alone cannot catch an accidental edit.
 APPROVED = {
-    "metadata.json": "70d24df4874aebd520f4bb91f9bb466cd5a569a8e77000bd4a30048575763498",
+    "metadata.json": "7863ba299aaa62c9c077da880bd46cab5764d5958b9898017b04e92f6d4f1e92",
     "text.jsonl": "fc2442872063266f5b29e1983f4d68a52b6808c037f38c2c55fca956ee8b5cfd",
     "vision.jsonl": "0380581cb279a4ac66d8ae850a121503355f539df3842d98805a6c3b73a12069",
 }
@@ -56,7 +56,8 @@ class SnapshotRegressionTest(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_comparison_defaults_and_reference(self):
-        _, tables = snapshot.load()
+        meta, tables = snapshot.load()
+        self.assertEqual(meta["tracks"]["text"]["referenceId"], "typesafe-jev-1-16-20261216")
         text = {r["id"]: r for r in tables["text"]}
         vision = {r["id"]: r for r in tables["vision"]}
         for board in (text, vision):

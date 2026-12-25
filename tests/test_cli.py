@@ -4,6 +4,8 @@ import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import mock_open, patch
 
 from cyber_jev_bench.cli import main
@@ -40,6 +42,27 @@ class CliTest(unittest.TestCase):
         result = self.invoke("score", "-", data=HEADER + "0,0,2\n1,0,2\n2,,3\n")
         self.assertEqual((result["n"], result["hits"], result["failed"]), (3, 1, 1))
         self.assertAlmostEqual(result["answer_rate"], 200 / 3)
+
+    def test_utf8_bom_file_and_pipe(self):
+        data = b'\xef\xbb\xbf"label",prediction,classes\r\n0,0,2\r\n1,1,2\r\n'
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.csv"
+            path.write_bytes(data)
+            expected = self.invoke("score", str(path))
+            piped = subprocess.run(
+                [sys.executable, "-B", "-m", "cyber_jev_bench", "score", "-"],
+                input=data,
+                capture_output=True,
+            )
+        self.assertEqual(piped.returncode, 0, piped.stderr)
+        self.assertEqual(expected["hits"], 2)
+        self.assertEqual(json.loads(piped.stdout), expected)
+
+    def test_text_only_stdin(self):
+        stream = StringIO("\ufeff" + HEADER + "1,1,2\n")
+        with patch("sys.stdin", stream), redirect_stdout(StringIO()):
+            self.assertEqual(main(["score", "-"]), 0)
+        self.assertFalse(stream.closed)
 
     def test_f1(self):
         data = HEADER + "0,0,2\n1,1,2\n" * 5

@@ -146,7 +146,6 @@ function renderDomains(){
   const tag = i => i === 0 ? 'A' : 'B';
   const name = m => m.name || m.id;
   const colorKey = i => '<i class="dp-key dp-'+tag(i)+'" aria-hidden="true"></i>'+tag(i);
-  const normalized = s => s.toLowerCase().replace(/[\s_./·()–—-]/g,'');
   let cleanUp = () => {};
 
   function testParts(m) {
@@ -287,7 +286,7 @@ function renderDomains(){
       else if(end>list.scrollTop+list.clientHeight)list.scrollTop=end-list.clientHeight;
     }
     function match(){
-      const terms=input.value.trim().split(/\s+/).map(normalized);
+      const terms=searchTerms(input.value);
       filtered=ordered.filter(({m,key})=>m.id!==models[1-i].id&&terms.every(term=>key.includes(term)));
       input.removeAttribute('aria-activedescendant');
       list.innerHTML=filtered.map(({m,rank},j)=>{
@@ -385,25 +384,29 @@ function renderDomains(){
     const b=all.find(m=>m.id===ids?.[1]&&m.id!==a.id)||all.find(m=>m.id!==a.id);
     const models=[a,b], series=models.map(m=>dvals(m));
     state.pairs[state.mode]=models.map(m=>m.id);
-    const ordered=all.map(m=>({m,rank:rankOf(m),key:normalized([m.id,name(m),m.org].join(' '))})).sort((u,v)=>u.rank-v.rank);
-    const noReference=state.mode==='vision'&&!all.some(m=>m.id===refId);
+    const ordered=all.map(m=>({m,rank:rankOf(m),key:norm([m.id,name(m),m.org].join(' '))})).sort((u,v)=>u.rank-v.rank);
+    const noReference=state.mode==='vision'&&reference&&!all.some(m=>m.id===refId);
     root.innerHTML='<div class="dp-frame"><div class="dp-duo">'+picker(a,0)+
       '<button class="dp-swap" type="button" aria-label="'+t('交换两个模型','Swap models')+'" title="'+t('交换两个模型','Swap models')+'">'+ico('ArrowLeftRight')+'</button>'+
       picker(b,1)+'</div><div class="dp-body">'+radar(series)+comparison(series,models)+'</div>'+
       '<div class="dp-footer">'+summary(series)+'<div class="dp-notes"><span>'+t('按未舍入的成绩计算差值。','Differences use unrounded scores.')+'</span>'+
-      (noReference?'<span>'+t('TypeSafe Jev 暂无视觉榜成绩。','TypeSafe Jev has no vision score.')+'</span>':'')+'</div></div></div>';
+      (noReference?'<span>'+t('文本榜参考模型暂无视觉榜成绩。','The text reference model has no vision score.')+'</span>':'')+'</div></div></div>';
+    const compare=pair=>{
+      state.pairs[state.mode]=pair;
+      state.sharePair=true;
+      syncView('compare');
+      renderDuel();
+    };
     const choose=(i,id)=>{
       const next=[...state.pairs[state.mode]];
       if(next[1-i]===id)return;
       next[i]=id;
-      state.pairs[state.mode]=next;
-      renderDuel();
+      compare(next);
       root.querySelector('.dp-'+tag(i)+' .dp-toggle').focus({preventScroll:true});
     };
     [0,1].forEach(i=>wirePicker(root,models,i,ordered,choose,signal));
     root.querySelector('.dp-swap').addEventListener('click',()=>{
-      state.pairs[state.mode]=[b.id,a.id];
-      renderDuel();
+      compare([b.id,a.id]);
       root.querySelector('.dp-swap').focus({preventScroll:true});
     },{signal});
     interact(root,series,signal);
@@ -418,12 +421,18 @@ function renderDomains(){
 })();
 
 // Filters preserve the rank in the complete board.
-const norm=s=>s.toLowerCase().replace(/[\s_./·()–—-]/g,'');
+function norm(s){
+ return s.normalize('NFKC').toLowerCase().replace(/[\s_./·()‐‑‒–—−•●◦▪*‣-]/gu,'');
+}
+function searchTerms(value){
+ return value.trim().split(/\s+/).map(norm).filter(term=>term&&term!=='+');
+}
 // Put the landmarks at equal intervals and spread dense runs of models between them.
 // Sizes that read identically share a stop, but class membership uses the raw count.
 let sizeStops=[],landmarks=[];
 function sizes(){
  const values=B().models.map(m=>m.sizeB).filter(Number.isFinite).map(sliderSize);
+ if(!values.length){landmarks=[];sizeStops=[];return []}
  const first=Math.min(...values),last=Math.max(...values);
  landmarks=[first,...[1,5,10,20].filter(n=>n>first&&n<last),last];
  const stops=[...new Set([...values,...landmarks])].sort((a,b)=>a-b);
@@ -469,14 +478,22 @@ function rankAll(){
  fullList=sorted.sort(compareOn(state.sort,state.desc));
 }
 function sizeInit(band='all'){
- state.leaders=band==='leaders';sizesB=sizes();state.min=0;state.max=sizesB.length-1;
- for(const el of [$('minSize'),$('maxSize')])el.max=1000;
+ sizesB=sizes();state.min=0;state.max=Math.max(0,sizesB.length-1);
+ state.leaders=sizesB.length>0&&band==='leaders';
+ for(const el of [$('minSize'),$('maxSize')]){el.max=1000;el.disabled=!sizesB.length}
  if(classKeys.includes(band)){
   const [lo,hi]=rangeForBand(band);
   if(lo!==undefined){state.min=lo;state.max=hi}
  }
 }
 function updateSize(){
+ $('rail').hidden=$('resetSize').hidden=!sizesB.length;
+ if(!sizesB.length){
+  syncSizeLegend(true,0,0);
+  $('sizeValue').title=$('sizeValue').textContent=t('未披露','Undisclosed');
+  $('resetSize').disabled=true;
+  return;
+ }
  const max=sizesB.length-1,lo=state.min,hi=state.max,full=!lo&&hi===max;
  syncSizeLegend(full,lo,hi);
  $('sizeValue').title=t('全部模型包括未披露参数量的模型。缩小范围后，只显示参数量已知的模型。','All sizes includes undisclosed sizes. A narrower range shows models with known sizes only.');
@@ -544,25 +561,26 @@ function setMetric(value){
  clearTimeout(mix.timer);mix.timer=0;
  state.metric=value;state.sort='score';state.desc=true;mix.expanded=custom();
  metricControls();rankAll();renderMix();filterAll(true);renderDuel();
+ syncView();
 }
 function setRank(key,toggle=false){
  state.desc=toggle&&state.sort===key?!state.desc:true;
  state.sort=key;metricControls();rankAll();renderMix();filterAll(true);
 }
 // Both measured TypeSafe releases share one colour. Only refId drives the threshold.
-const jevVersions=[refId,previousJevId];
+const jevVersions=[...new Set([refId,previousJevId].filter(Boolean))];
 const isTypeSafeJev=m=>jevVersions.includes(m.id);
 const jevShort=m=>m.name.replace(/^TypeSafe /,'');
 function filterAll(animate=false){
  updateSize();
- const terms=$('query').value.trim().split(/\s+/).map(norm), full=!state.min&&state.max===sizesB.length-1;
+ const terms=searchTerms($('query').value), full=!sizesB.length||(!state.min&&state.max===sizesB.length-1);
  const reference=getModel(refId);
  $('mixGuide').hidden=!custom()||currentKey()!=='score';
  visibleRows=fullList.filter(m=>{
    if(reference&&mix.ref==='above'&&chartScore(m)<chartScore(reference))return false;
    if(state.leaders&&!(classStanding(m)?.rank<=3))return false;
    if(!full&&(!Number.isFinite(m.sizeB)||sliderSize(m.sizeB)<sizesB[state.min]||sliderSize(m.sizeB)>sizesB[state.max]))return false;
-   if(!terms[0])return true;
+   if(!terms.length)return true;
    const q=norm([m.name,m.org,m.id].join(' '));
    return terms.every(k=>q.includes(k));
  });
@@ -574,7 +592,7 @@ function filterAll(animate=false){
   referenceKey.hidden=!versions.length;
   referenceKey.lastElementChild.textContent=versions.map((m,i)=>i?jevShort(m).replace(/^Jev /,''):jevShort(m)).join(' / ');
  }
- if(state.leaders||!full||mix.ref!=='all'||$('query').value.trim())notes.push(t('已筛选 ','Showing ')+n+' / '+B().models.length+t(' 个模型，保留全榜名次',' models · Global ranks')+' <button data-cmd="clear">'+t('清空筛选','Clear filters')+'</button>');
+ if(state.leaders||!full||mix.ref!=='all'||terms.length)notes.push(t('已筛选 ','Showing ')+n+' / '+B().models.length+t(' 个模型，保留全榜名次',' models · Global ranks')+' <button data-cmd="clear">'+t('清空筛选','Clear filters')+'</button>');
  if(state.sort!=='score'||!state.desc)notes.push(t('按 ','Sort by ')+keyName(state.sort)+' '+(state.desc?'↓':'↑')+' <button data-cmd="normal">'+t('恢复总分排序','Reset order')+'</button>');
  $('filtersNote').innerHTML=notes.join('　 ·　 ');$('filtersNote').hidden=!notes.length;
  $('count').textContent=n+t(' 个模型',n===1?' model':' models');
@@ -667,15 +685,30 @@ function navStatus(){
   if(a.dataset.jump===which)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
  }
 }
-function initHome(){
- drawBenchmark();
+function initialSize(){
  const initial=urlQ.get('size');
  sizeInit(initial==='leaders'?'leaders':sizeBands.find(b=>b.en.toLowerCase()===initial)?.key);
+}
+// Multi-page anchor history can also restore an earlier query in the same document.
+function restoreBoard(){
+ clearTimeout(mix.timer);mix.timer=0;
+ state.lang=urlQ.get('lang')==='zh'?'zh':'en';
+ state.mode=urlQ.get('modality')==='vision'?'vision':'text';
+ state.metric=urlQ.get('metric')==='custom'?'custom':'public';
+ state.sort='score';state.desc=true;
+ mix.ref='all';mix.expanded=custom();
+ if(urlQ.has('theme'))setTheme(urlQ.get('theme')==='dark');
+ restorePair(urlQ);readMix();initialSize();refreshSite();
+}
+function initHome(){
+ drawBenchmark();
+ initialSize();
  refreshSite();wireSizeLegend();wireMix();
  listen(window,'resize',searchHint);
  let pending=0;
  const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>filterAll())};
  function adjust(lower,index){
+  if(!sizesB.length)return;
   const k=lower?'min':'max';
   const next=lower?clamp(index,0,state.max):clamp(index,state.min,sizesB.length-1);
   $(k+'Size').value=sizeStops[next];
@@ -692,7 +725,7 @@ function initHome(){
   };
  }
  $('rail').addEventListener('pointerdown',e=>{
-  if(e.target.tagName==='INPUT'||e.button!==0)return;
+  if(!sizesB.length||e.target.tagName==='INPUT'||e.button!==0)return;
   const b=$('rail').getBoundingClientRect(),point=1000*(e.clientX-b.left)/b.width;
   const lower=point<(sizeStops[state.min]+sizeStops[state.max])/2;
   adjust(lower,nearestStop(point));
@@ -764,13 +797,14 @@ function renderSizeLegend(){
   return '<button data-band="'+k+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"'+(!n?' disabled':'')+'><i></i>'+classLabel(k)+'<small>'+esc(classRange(k))+'</small></button>';
  });
  $('sizeLegend').innerHTML='<div class="class-tabs" role="group" aria-label="'+label+'"><button data-band="all">'+t('全部','All')+'</button>'+buttons.join('')+
-  '<button data-band="leaders" aria-label="'+leaders+'" title="'+t('查看每个尺寸档的前三名，含并列','Show the first three places in each size class, including ties')+'">'+ico('Crown')+'<span class="long-key">'+leaders+'</span><span class="short-key" aria-hidden="true">'+t('前三','Top 3')+'</span></button></div>'+
+  '<button data-band="leaders"'+(!sizesB.length?' disabled':'')+' aria-label="'+leaders+'" title="'+t('查看每个尺寸档的前三名，含并列','Show the first three places in each size class, including ties')+'">'+ico('Crown')+'<span class="long-key">'+leaders+'</span><span class="short-key" aria-hidden="true">'+t('前三','Top 3')+'</span></button></div>'+
   '<div class="size-key">'+
   (getModel(refId)?'<span class="jev-key"><i></i><span></span></span>':'')+
   '<a href="#frontier"><svg aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><circle cx="3" cy="13" r="1.6"/><circle cx="6" cy="8" r="1.6"/><circle cx="10" cy="11" r="1.6"/><circle cx="14" cy="4" r="1.6"/><circle cx="15" cy="8" r="1.6"/></svg>'+t('尺寸分析','Sizes')+ico('ArrowRight')+'</a></div>';
  const select=$('tableBand');
+ select.disabled=!sizesB.length;
  select.setAttribute('aria-label',label);
- select.innerHTML='<option value="all">'+allSizes+'</option>'+classKeys.map(k=>'<option value="'+k+'">'+classLabel(k)+' · '+esc(classRange(k))+'</option>').join('')+
+ select.innerHTML='<option value="all">'+allSizes+'</option>'+classKeys.map(k=>'<option value="'+k+'"'+(bandLimits.get(k)[0]===undefined?' disabled':'')+'>'+classLabel(k)+' · '+esc(classRange(k))+'</option>').join('')+
   '<option value="leaders">'+leaders+'</option><option value="custom" disabled hidden>'+t('自定范围','Range')+'</option>';
 }
 function syncSizeLegend(full,lo,hi){
@@ -832,6 +866,14 @@ const renderFrontier=(()=>{
   layout?.disconnect();
   const host=$('sizePlot'),models=B().models,mode=state.mode;
   const points=models.filter(m=>Number.isFinite(m.sizeB)&&m.sizeB>0&&Number.isFinite(val(m))).sort(sizeOrder);
+  $('frontTitle').textContent=t('模型尺寸与安全指数','Model Size vs. Security Index');
+  if(!points.length){
+   host.innerHTML='<p class="fr-empty" role="status">'+t(
+    '本榜暂无模型披露参数量，暂无法按尺寸比较。所有模型仍参与全榜排名。',
+    'No models on this leaderboard report their size. All models remain in the overall ranking.'
+   )+'</p>';
+   return;
+  }
   const unknown=models.filter(m=>!points.includes(m));
   const pareto=points.filter(m=>!points.some(n=>dominates(n,m)));
   const groups=Object.fromEntries(marks.map(k=>[k,points.filter(m=>sizeClass(m)===k).sort(scoreOrder)]));
@@ -841,7 +883,6 @@ const renderFrontier=(()=>{
   const index=t('安全指数','Security Index');
   const caption=t('按参数量排序，使用左右方向键浏览模型。','Use the left and right arrow keys to browse models by parameter count.');
   const accessible=m=>m.name+' · '+sizeText(m.sizeB)+' · '+index+' '+fmt(val(m))+' · '+classLabel(sizeClass(m))+' '+ordinal(m);
-  $('frontTitle').textContent=t('模型尺寸与安全指数','Model Size vs. Security Index');
   // Each class has the same width. Interpolate unrounded counts within its real limits.
   const edges=[...sizeBands.map(b=>b.min),Math.max(40,10*Math.ceil((points.at(-1).sizeB+1)/10))];
   const bandWidth=100/marks.length;
@@ -1278,7 +1319,14 @@ function scoreDial(){
   '<g fill="currentColor" font-size="11" text-anchor="middle"><text x="39" y="178">0</text><text x="161" y="178">100</text></g></svg>';
 }
 function showCalculation(){
- const m=DATA.text.models.find(model=>model.id===refId);
+ const m=reference;
+ if(!m){
+  const card=$('scReference');
+  card.removeAttribute('aria-label');
+  card.classList.add('sc-formula');
+  card.innerHTML='<strong>'+t('安全指数','Security Index')+'</strong><p>80% × '+testLabel()+' + 20% × '+newTestLabel()+'</p>';
+  return;
+ }
  const official=m.metrics.public,{standard,newDomains}=m.privateScores;
  const card=$('scReference');
  $('scModelName').innerHTML=avatar(m)+'<span>'+esc(m.name.replace(/ \(\d{8}\)$/,''))+
@@ -1331,12 +1379,15 @@ const mix={
  main:80, areas:Array(7).fill(100/7), expanded:custom(), ref:'all',
  customRanks:new Map(),officialRanks:new Map(),scores:new Map(),timer:0
 };
-if(custom()){
+function readMix(){
+ mix.main=80;mix.areas.fill(100/7);
+ if(!custom())return;
  const incoming=Number(urlQ.get('mix')),parts=(urlQ.get('weights')||'').split(',').map(Number);
  if(urlQ.get('mix')&&Number.isFinite(incoming)&&incoming>=0&&incoming<=100)mix.main=Math.round(incoming);
  const total=parts.reduce((a,b)=>a+b,0);
  if(parts.length===7&&parts.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&total>0)mix.areas=parts.map(v=>v*100/total);
 }
+readMix();
 function writeMix(q){
  q.set('mix',mix.main);
  q.set('weights',mix.areas.map(n=>+n.toFixed(9)).join(','));
@@ -1377,7 +1428,10 @@ function renderMix(){
  $('mixPanel').hidden=!visible;
  $('mixGuide').hidden=!on||currentKey()!=='score';
  $('jevShortcuts').hidden=!getModel(refId);
- for(const b of all('[data-jev]'))b.setAttribute('aria-pressed',String(mix.ref===b.dataset.jev));
+ for(const b of all('[data-jev]')){
+  b.textContent=refName?refName+t(' 及以上',' and above'):'';
+  b.setAttribute('aria-pressed',String(mix.ref===b.dataset.jev));
+ }
  if(!on)return;
  $('mixGuide').innerHTML='<span><i class="legend-index"></i>'+t('官方安全指数','Security Index')+'</span><span><i class="legend-more"></i>'+t('自定义分更高','Above index')+'</span><span><i class="legend-less"></i>'+t('自定义分更低','Below index')+'</span><span>▲ ▼ '+t('较官方榜的名次变化','Rank change vs. index')+'</span>';
  if(!visible)return;
@@ -1407,6 +1461,7 @@ function applyMix(){
  if(!custom())return;
  state.sort='score';state.desc=true;
  rankAll();metricControls();filterAll(false);renderDuel();
+ syncView();
 }
 function wireMix(){
  $('customBtn').onclick=()=>{

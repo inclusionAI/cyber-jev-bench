@@ -1,9 +1,5 @@
 (()=>{
- const journalLinks=document.querySelectorAll('[data-journal="updates"]');
- if(isProfile){
-  for(const link of journalLinks)link.onclick=()=>visitUpdates();
-  return;
- }
+ if(isProfile)return;
  const view=document.createElement('dialog');
  view.className='cj-sheet';
  view.setAttribute('aria-labelledby','journalTitle');
@@ -47,13 +43,19 @@
   const link=e.target.closest('[data-journal]');
   if(link)display(link.dataset.journal);
  });
+ function clearUpdates(){
+  if(view.isConnected&&showUpdates())syncView('ranking');
+ }
+ view.addEventListener('close',clearUpdates);
+ view.addEventListener('cancel',clearUpdates);
  view.addEventListener('click',e=>{
-  if(e.target===view||e.target.closest('.sheet-close')){view.close();return}
+  if(e.target===view||e.target.closest('.sheet-close')){view.close();clearUpdates();return}
   const go=e.target.closest('[data-board]');
   if(!go)return;
   view.close();
   const {board}=go.dataset;
   if(board)selectMode(board);
+  syncView('ranking');
   const target=$('ranking');
   const title=target.querySelector('h2,h1')||target;
   title.setAttribute('tabindex','-1');
@@ -61,5 +63,9 @@
   title.addEventListener('blur',()=>title.removeAttribute('tabindex'),{once:true});
   target.scrollIntoView({behavior:'instant',block:'start'});
  });
- if(showUpdates)display('updates');
+ if(showUpdates())display('updates');
+ listen(window,'hashchange',()=>{
+  if(showUpdates())display('updates');
+  else if(view.open&&view.querySelector('.journal'))view.close();
+ });
 })();

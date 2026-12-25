@@ -49,8 +49,7 @@ def standalone():
 <style>{css[3]}</style>
 <template id="homeTemplate">{template("index.html")}</template>
 <template id="modelTemplate">{template("profile.html")}</template>
-<template id="projectLicense"><pre>MIT applies to the original code and documentation only.
-Leaderboard data, brand assets and third-party resources are excluded.
+<template id="projectLicense"><pre>{html.escape(site.PROJECT_SCOPE)}
 
 {html.escape(site.project_license().decode("utf-8"))}</pre></template>
 <template id="thirdPartyNotices"><pre>{html.escape(notices)}</pre></template>

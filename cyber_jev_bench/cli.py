@@ -4,14 +4,15 @@ import argparse
 import csv
 import json
 import sys
-from collections.abc import Iterator
-from typing import TextIO
+from collections.abc import Iterable, Iterator
+from io import TextIOWrapper
+from itertools import chain
 
 from .metrics import Row, chance_adjusted, evaluate, security_index
 from .submission import check_submission
 
 
-def _rows(stream: TextIO) -> Iterator[Row]:
+def _rows(stream: Iterable[str]) -> Iterator[Row]:
     reader = csv.reader(stream, strict=True)
     if next(reader, None) != ["label", "prediction", "classes"]:
         raise ValueError("expected CSV header label,prediction,classes")
@@ -54,8 +55,17 @@ def main(argv: list[str] | None = None) -> int:
                 check_submission(stream)
             result = {"valid": True, "submitted": False}
         elif args.command == "score":
-            if args.file == "-":
-                result = evaluate(_rows(sys.stdin), args.metric)
+            if args.file == "-" and not hasattr(sys.stdin, "buffer"):
+                # Text-only stdin, e.g. a redirected StringIO.
+                first = sys.stdin.readline().removeprefix("\ufeff")
+                result = evaluate(_rows(chain((first,), sys.stdin)), args.metric)
+            elif args.file == "-":
+                # Match the file decoder regardless of the terminal's locale.
+                stream = TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig", newline="")
+                try:
+                    result = evaluate(_rows(stream), args.metric)
+                finally:
+                    stream.detach()  # Leave stdin open for callers of main().
             else:
                 with open(args.file, encoding="utf-8-sig", newline="") as stream:
                     result = evaluate(_rows(stream), args.metric)

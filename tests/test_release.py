@@ -86,6 +86,23 @@ class SnapshotTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     snapshot.load(self.data)
 
+    def test_optional_reference(self):
+        text = self.meta["tracks"]["text"]
+        for ref in ("1", None, "retired"):
+            text["referenceId"] = ref
+            self.write_snapshot()
+            boards = snapshot.browser_data(*snapshot.load(self.data))
+            self.assertEqual(boards["text"]["meta"]["referenceId"], "1" if ref == "1" else None)
+            self.assertIsNone(boards["vision"]["meta"]["referenceId"])
+        del text["referenceId"]
+        self.write_snapshot()
+        self.assertIsNone(snapshot.browser_data(*snapshot.load(self.data))["text"]["meta"]["referenceId"])
+        for ref in ([], "../model", 123, ""):
+            text["referenceId"] = ref
+            self.write_snapshot()
+            with self.assertRaisesRegex(ValueError, "Invalid reference ID"):
+                snapshot.load(self.data)
+
     def test_count_mismatch(self):
         self.meta["tracks"]["text"]["entries"] += 1
         self.write_snapshot()
@@ -110,6 +127,7 @@ class ReleaseTest(unittest.TestCase):
             self.assertEqual(board["meta"], {
                 "date": meta["date"], "modelCount": len(rows), "inputModality": track,
                 "totalQuestions": meta["tracks"][track]["questions"],
+                "referenceId": meta["tracks"][track].get("referenceId"),
             })
             self.assertEqual(board["domains"], meta["domains"])
             self.assertEqual(len(board["models"]), meta["tracks"][track]["entries"])
@@ -188,8 +206,15 @@ class ReleaseTest(unittest.TestCase):
         site = dict(build_site.public_site())
         standalone = html.unescape(stage_hub.standalone().decode())
         license_text = (snapshot.ROOT / "LICENSE").read_bytes()
-        self.assertTrue(license_text.startswith(b"MIT License"))
-        self.assertIn(b"Permission is hereby granted", license_text)
+        self.assertTrue(license_text.startswith(b"MIT + NO CLAUDE License (MITNC-1.0)"))
+        self.assertIn(b"SPDX-License-Identifier: LicenseRef-MITNC-1.0", license_text)
+        self.assertIn(b"Copyright (c) 2026 Ant AI Security Lab", license_text)
+        self.assertIn(b"1. NOTICE AND FLOW-DOWN.", license_text)
+        self.assertIn(b"2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.", license_text)
+        self.assertIn(b"3. DISCLAIMER.", license_text)
+        self.assertIn("published leaderboard aggregate results", build_site.PROJECT_SCOPE)
+        self.assertIn(build_site.PROJECT_SCOPE, site["assets/core.js"].decode())
+        self.assertIn('<template id="projectLicense"><pre>' + build_site.PROJECT_SCOPE, standalone)
         self.assertEqual(site["LICENSE"], license_text)
         self.assertIn(license_text.decode(), standalone)
         for name in build_site.NOTICES:

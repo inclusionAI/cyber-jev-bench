@@ -2033,3 +2033,7 @@ html[lang=zh-CN] #heading em{font:inherit;color:var(--blue)}
 }
 #matrix td.val .reading{font-size:14px}
 #duel .dp-v,#duel .dp-lead b{font-size:14px}
+
+#sizePlot .fr-empty,#scReference.sc-formula{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--paper);color:var(--sub);line-height:1.6}
+#scReference.sc-formula{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#scReference.sc-formula strong{color:var(--blue);font-size:1.12em}

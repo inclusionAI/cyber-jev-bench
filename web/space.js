@@ -5,6 +5,7 @@ const sections=new Set(['ranking','results','frontier','compare','domains','scor
 const fields={
  lang:/^(en|zh)$/,modality:/^(text|vision)$/,theme:/^(light|dark)$/,metric:/^(custom|public)$/,
  size:/^(tiny|small|medium|large|leaders)$/,sizeModel:/^[\w-]{1,128}$/,challenger:/^[\w-]{1,128}$/,
+ modelA:/^[a-z0-9][a-z0-9-]{0,127}$/,modelB:/^[a-z0-9][a-z0-9-]{0,127}$/,
  mix:/^\d{1,3}$/,weights:/^[\d.,]{1,128}$/
 };
 function readRoute(hash) {
@@ -59,16 +60,15 @@ function mount(page,snapshot){
   const profilePath=(mode,id,q)=>'#models/'+mode+'/'+encodeURIComponent(id)+'.html?'+q;
   const boardPath=(section,q)=>'#'+section+'?'+q;
   const visitUpdates=()=>navigate(homeUrl('updates'));
-  const showUpdates=page.name==='updates';
-  function syncView(){
-    const q=new URLSearchParams(active.opts);
-    q.set('lang',state.lang);
-    q.set('modality',state.mode);
-    q.set('theme',artist()?'dark':'light');
-    const next=readRoute('#'+active.name+'?'+q);
+  const showUpdates=()=>active.name==='updates';
+  function syncView(section){
+    const next=readRoute('#'+(section||active.name)+'?'+viewQuery(active.opts));
+    if(next.hash===lastPath)return;
     history.replaceState(history.state,'',location.pathname+next.hash);
     active=next;
     lastPath=next.hash;
+    const seq=history.state?.cjb;
+    if(memory.has(seq))memory.set(seq,app.snapshot());
   }
   // __SITE_CODE__
   if(!page.id&&snapshot?.board){
@@ -90,8 +90,7 @@ function mount(page,snapshot){
       const board=isProfile?null:{sort:state.sort,desc:state.desc,pairs:structuredClone(state.pairs),min:state.min,max:state.max,
          leaders:state.leaders,ref:mix.ref,expanded:mix.expanded,query:$('query').value,ranks:details.ranks,
          scroll:document.querySelector('.chartWindow')?.scrollLeft||0,tableY:$('scorebox').scrollTop,tableX:$('scorebox').scrollLeft};
-      const q=queryForPage();q.set('theme',artist()?'dark':'light');
-      return {board,y:window.scrollY,hash:'#'+active.name+'?'+q};
+      return {board,y:window.scrollY,hash:'#'+active.name+'?'+viewQuery(active.opts)};
     },
     scroll(section,y){
       const place=()=>{
@@ -148,7 +147,7 @@ function onTraversal(){
   if(lastPath===route.hash)return;
   const prev=memory.get(history.state?.cjb);
   lastPath=route.hash;
-  if(!active.id&&!route.id&&!prev&&!route.opts.size&&route.name!=='updates'){
+  if(!active.id&&!route.id&&!prev&&!route.opts.size&&active.name!=='updates'&&route.name!=='updates'){
     active=route;app.scroll(route.name);return;
   }
   display(route,prev);

@@ -1,8 +1,10 @@
 # Leaderboard files
 
-The project’s MIT license covers code and documentation. It excludes these aggregate tables and their embedded copies. See the [license scope](../README.md#license).
+The [MIT + NO CLAUDE license (MITNC-1.0)](../LICENSE) covers the published leaderboard aggregate results and their embedded copies in both website builds. See the [license scope](../README.md#license).
 
 [Metadata](../data/leaderboard/metadata.json) identifies the edition and date, gives the entry and evaluation counts for each track and defines the bilingual D1–D7 names. Its `questions` values are counts. The evaluation content remains private.
+
+The optional `tracks.text.referenceId` selects the reference model by its text leaderboard ID. If the ID is missing, null, or no longer listed, the leaderboard omits reference comparisons. The choice of reference does not change official scores or ranks.
 
 [Text](../data/leaderboard/text.jsonl) and [Vision](../data/leaderboard/vision.jsonl) are UTF-8 JSON Lines files. Each line is the complete public record for one model on that track. Use the track and `id` together as the key. A shared model can have different scores and ranks across tracks.
 

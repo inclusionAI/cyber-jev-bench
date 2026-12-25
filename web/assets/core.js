@@ -30,14 +30,15 @@ const ico=name=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="n
 
 const isProfile=!!document.body.dataset.model;
 const edition='V1.0';
-const refId='typesafe-jev-1-16-20261216',previousJevId='typesafe-jev-1-14-20261014',karpoId='karpo-31b';
-const refName=DATA.text.models.find(m=>m.id===refId).name.replace(/^TypeSafe /,'');
+const reference=DATA.text.models.find(m=>m.id===DATA.text.meta.referenceId);
+const refId=reference?.id,previousJevId='typesafe-jev-1-14-20261014',karpoId='karpo-31b';
+const refName=reference?.name.replace(/^TypeSafe /,'');
 const jevRole=m=>m.id===refId?t('参考模型','Reference'):m.id===previousJevId?t('早期版本','Earlier version'):'';
 const state={
  lang:urlQ.get('lang')==='zh'?'zh':'en',
  mode:document.body.dataset.mode||(urlQ.get('modality')==='vision'?'vision':'text'),
  metric:!isProfile&&urlQ.get('metric')==='custom'?'custom':'public',
- pairs:{text:[karpoId,refId],vision:[karpoId,'piccolo-27b-vl-1124']},
+ pairs:{text:comparisonPair('text'),vision:comparisonPair('vision')},sharePair:false,
  offset:0,sort:'score',desc:true,leaders:false,min:0,max:0,domain:-1
 };
 const t=(zh,en)=>state.lang==='zh'?zh:en, B=()=>DATA[state.mode], getModel=id=>B().models.find(m=>m.id===id);
@@ -82,15 +83,31 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const artist=()=>document.documentElement.dataset.theme==='dark';
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const avatar=m=>'<span aria-hidden="true" class="avatar monogram">'+esc(m.name.charAt(0).toUpperCase())+'</span>';
-if(getModel(urlQ.get('challenger'))){
- const a=urlQ.get('challenger');
- const b=state.mode==='text' ? (a===refId?karpoId:refId) : (a===karpoId?state.pairs.vision[1]:karpoId);
- state.pairs[state.mode]=[a,b];
+// A pair always belongs to one track. Preserve legacy links that only specify A.
+function comparisonPair(mode,params){
+ const rows=DATA[mode].models;
+ const known=id=>rows.some(m=>m.id===id);
+ const defaults=mode==='text'?[karpoId,refId]:[karpoId,'piccolo-27b-vl-1124'];
+ const requested=params?.get('modelA'),legacy=params?.get('challenger');
+ const a=[requested,legacy,defaults[0]].find(known)||rows[0].id;
+ const peer=mode==='text'?refId:karpoId;
+ const b=[params?.get('modelB'),peer,...defaults].find(id=>id!==a&&known(id))
+         ||rows.find(m=>m.id!==a)?.id;
+ return b?[a,b]:[a];
 }
+function restorePair(params){
+ state.sharePair=['modelA','modelB','challenger'].some(k=>getModel(params.get(k)));
+ state.pairs[state.mode]=comparisonPair(state.mode,params);
+}
+restorePair(urlQ);
 function score(m){return !m.eligible?null:custom()?mix.scores.get(m):m.metrics.public}
 function rankOf(m){if(custom())return mix.customRanks.get(m);const s=score(m);return Number.isFinite(s)?B().models.filter(x=>score(x)>s).length+1:'—'}
 function queryForPage(){
  const q=new URLSearchParams({lang:state.lang,modality:state.mode});
+ if(state.sharePair){
+  const [a,b]=state.pairs[state.mode];
+  if(a&&b){q.set('modelA',a);q.set('modelB',b)}
+ }
  if(state.metric!=='public')q.set('metric',state.metric);
  if(custom())writeMix(q);
  if(isProfile&&urlQ.get('metric')==='custom'){
@@ -99,16 +116,27 @@ function queryForPage(){
  if(artist())q.set('theme','dark');
  return q;
 }
+// Preserve view-specific options while replacing the entire scoring selection.
+function viewQuery(options){
+ const q=new URLSearchParams(options);
+ for(const key of ['metric','mix','weights','modelA','modelB','challenger'])q.delete(key);
+ for(const [key,value] of queryForPage())q.set(key,value);
+ q.set('theme',artist()?'dark':'light');
+ return q;
+}
 function modelUrl(m,official=false,mode=state.mode){
  const q=queryForPage();
  q.set('modality',mode);
+ if(mode!==state.mode){q.delete('modelA');q.delete('modelB')}
  if(official)for(const k of ['metric','mix','weights'])q.delete(k);
  return profilePath(mode,m.id,q);
 }
 function homeUrl(section='ranking',value=''){
  const q=queryForPage();
  if(isProfile&&section==='frontier')q.set('sizeModel',document.body.dataset.model);
- if(section==='compare'&&value)q.set('challenger',value);
+ if(section==='compare'&&value){
+  q.delete('modelA');q.delete('modelB');q.set('challenger',value);
+ }
  if(!isProfile&&!value)return '#'+section;
  return boardPath(section,q);
 }
@@ -141,6 +169,9 @@ function standardLabels(){
 function refreshSite(){
  standardLabels();
  if(isProfile)renderProfile(getModel(document.body.dataset.model));else renderHome();
+}
+if(isProfile){
+ for(const link of document.querySelectorAll('[data-journal="updates"]'))link.onclick=()=>visitUpdates();
 }
 listen(document,'click',e=>{
  const command=e.target.closest('[data-cmd]')?.dataset.cmd;

@@ -10,6 +10,12 @@ else:
     from snapshot import ROOT, browser_data, load, require
 
 WEB = ROOT / "web"
+PROJECT_SCOPE = (
+    "The MIT + NO CLAUDE license (MITNC-1.0) covers project source code, documentation, "
+    "and published leaderboard aggregate results, including copies embedded in the website. "
+    "This release grants no separate license for brand assets. "
+    "Fonts and third-party icons retain their own licenses."
+)
 NOTICES = (
     "geistmono-OFL.txt", "hanken-grotesk-OFL.txt", "intertight-OFL.txt",
     "newsreader-OFL.txt", "lucide-license.txt",
@@ -43,10 +49,7 @@ def scripts(data):
                     "Unexpected raw accuracy field in browser data")
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     js = {name: text("assets/" + name) for name in MODULES}
-    # Limit the grant explicitly in both distributions, which also contain data.
-    js["core.js"] = ("/* MIT covers original code and documentation only. "
-                     "Leaderboard data, marks and third-party assets are excluded. */\n"
-                     + js["core.js"])
+    js["core.js"] = f"/* {PROJECT_SCOPE} */\n" + js["core.js"]
     js["core.js"] = fill(js["core.js"], "/*__PUBLIC_SNAPSHOT__*/",
                          "const DATA=" + raw.replace("<", r"\u003c") + ";")
     return js

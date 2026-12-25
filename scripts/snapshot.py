@@ -98,13 +98,23 @@ def load(directory=DATA):
     tables = {}
     for track in TRACKS:
         info = meta["tracks"][track]
-        _keys(info, ("entries", "questions"), track)
+        fields = {"entries", "questions"}
+        if track == "text" and isinstance(info, dict) and "referenceId" in info:
+            fields.add("referenceId")
+            ref = info["referenceId"]
+            require(ref is None or (isinstance(ref, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}", ref)),
+                    "Invalid reference ID")
+        _keys(info, fields, track)
         require(type(info["questions"]) is int and info["questions"] > 0, "Invalid volume")
         tables[track] = _read_rows(directory / (track + ".jsonl"), info["entries"])
     return meta, tables
 
 
 def browser_data(meta, tables):
+    reference = meta["tracks"]["text"].get("referenceId")
+    if not any(row["id"] == reference for row in tables["text"]):
+        reference = None
+
     def model(row):
         return {
             "id": row["id"], "name": row["name"], "org": row["publisher"],
@@ -117,7 +127,8 @@ def browser_data(meta, tables):
     return {
         track: {
             "meta": {"date": meta["date"], "inputModality": track, "modelCount": len(rows),
-                     "totalQuestions": meta["tracks"][track]["questions"]},
+                     "totalQuestions": meta["tracks"][track]["questions"],
+                     "referenceId": reference if track == "text" else None},
             "domains": meta["domains"],
             "models": [model(r) for r in rows],
         } for track, rows in tables.items()
