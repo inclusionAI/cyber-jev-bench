@@ -1,0 +1,238 @@
+#profile{--faint:color-mix(in srgb,var(--line) 72%,var(--paper))}
+.pf-trail,.pf-trail a,.pf-trail>div,.pf-compare,.pf-title,.pf-key,.pf-meta,.pf-section-title,.pf-dname{display:flex;align-items:center;min-width:0}
+.pf-trail{padding:20px 0 0;gap:20px;color:var(--muted);font-size:13px}
+.pf-trail>a{margin-right:auto;font-weight:500;color:var(--sub);gap:8px}
+.pf-trail>a:hover{color:var(--blue)}
+.pf-trail>a svg,.pf-trail>div>:first-child svg{transform:rotate(180deg)}
+.pf-trail>div{gap:6px}
+.pf-trail>div>*{justify-content:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%}
+.pf-trail>div>a:hover{background:var(--tint)}
+.pf-trail .ico{width:15px;height:15px}
+.pf-mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(409px,35.6%);gap:clamp(25px,3vw,49px);align-items:center;padding:26px 0 30px;border-bottom:1px solid var(--line)}
+.pf-title{gap:17px}
+.pf-title>div{min-width:0}
+.pf-title .avatar{height:54px;width:54px;border-radius:11px;font:600 31px var(--serif)}
+.pf-title h1{font-family:"Inter Tight",var(--num);font-weight:625;letter-spacing:.002em;font-size:clamp(28px,2.6vw,42px);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
+.pf-meta{flex-wrap:wrap;color:var(--muted);gap:5px 13px;margin-top:8px;font-size:13px;overflow-wrap:anywhere}
+.pf-meta span+span{border-left:1px solid var(--line);padding-left:13px;line-height:1.14}
+.pf-sidebar{padding-left:clamp(20px,2.25vw,34px);border-left:1px solid var(--line)}
+.pf-key{justify-content:space-between;gap:15px;white-space:nowrap}
+.pf-key small{display:flex;align-items:center;gap:2px;color:var(--sub);font-size:13px;line-height:18px}
+.pf-key strong,.pf-key b{display:block;font:600 30px/1.25 var(--digits);letter-spacing:-.01em;margin-top:3px}
+.pf-key>div:last-child{text-align:right}
+.pf-key>div:last-child small{justify-content:flex-end}
+.pf-key>div:last-child strong{color:var(--blue);font-size:31px}
+.pf-key em{font:450 14px/1 var(--num);letter-spacing:0;color:var(--muted)}
+.pf-peer small,.pf-peer .ico{color:var(--blue)}
+.pf-peer .ico{height:14px;width:14px;stroke-width:2}
+.pf-peer:hover small{text-decoration:underline;text-underline-offset:3px}
+.pf-tests{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;gap:6px}
+.pf-tests>div{grid-template-columns:minmax(0,1fr) auto 60px}
+.pf-tests small{font-size:11px;white-space:nowrap}
+.pf-response{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--sub)}
+.pf-response b,.pf-tests b{font:550 14px/1.4 var(--digits);letter-spacing:-.01em;color:var(--ink)}
+.pf-compare{margin-top:16px;justify-content:center;padding:0 15px;min-height:38px;background:#203f66;color:white;border-radius:7px;font-weight:500;font-size:14px;gap:8px}
+.pf-compare:hover{background:#142e50;color:white}
+[data-theme=dark] .pf-compare{background:var(--blue);color:var(--bg)}
+.pf-section{padding-top:30px}
+.pf-section-title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;margin-bottom:19px}
+.pf-section-title h2{font:650 26px/1.2 var(--display);letter-spacing:0}
+html[lang=en] .pf-section-title h2{font:755 28px/1.2 var(--display);letter-spacing:-.018em}
+.pf-note{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.55;text-wrap:pretty}
+.pf-guide{display:contents}
+.pf-guide summary{grid-row:1;grid-column:2;display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;cursor:pointer;list-style:none;color:var(--blue);font-weight:550}
+.pf-guide summary::-webkit-details-marker{display:none}
+.pf-guide summary:hover{text-decoration:underline;text-underline-offset:4px}
+.pf-guide .ico{width:15px;height:15px}
+.pf-guide[open] svg{transform:rotate(180deg)}
+.pf-guide::details-content{display:contents}
+.pf-guide:not([open]) dl{display:none}
+.pf-guide dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(242px,100%),1fr));gap:16px 24px;margin:6px 0 0;padding:16px 0 3px;border-top:1px solid var(--line)}
+.pf-guide dt{font-weight:640;line-height:1.35}
+.pf-guide dd{margin:6px 0 0;color:var(--sub);line-height:1.6;font-size:13.5px}
+.pf-public{--pad:clamp(14px,1.45vw,21px);--gap:clamp(12px,2vw,27px);--summary:minmax(260px,35%) minmax(60px,1fr) 90px 80px;line-height:1.35;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:clip}
+.pf-public ol{list-style:none;padding:0;margin:0}
+.pf-head{font-weight:640;font-size:14px;color:var(--sub);background:color-mix(in srgb,var(--tint) 59%,var(--paper));border-bottom:1px solid var(--line)}
+.pf-domain-row+.pf-domain-row{border-top:1px solid var(--faint)}
+.pf-domain{display:grid;align-items:center;grid-template-columns:var(--summary);column-gap:var(--gap);min-width:0;padding:19px var(--pad)}
+.pf-head .pf-domain{padding-block:14px}
+.pf-domain .pf-axis{font:500 12px/1 var(--digits);color:var(--muted)}
+.pf-bar{height:7px;background:color-mix(in srgb,var(--blue) 10%,var(--paper));border-radius:5px;overflow:hidden}
+.pf-bar i{display:block;height:100%;border-radius:inherit;background:var(--blue)}
+.pf-dname{align-items:baseline;gap:11px}
+.pf-dname small{color:var(--muted);font:500 12px/1 var(--digits)}
+.pf-dname h3{font-size:15px;font-weight:585;line-height:1.4;overflow-wrap:anywhere;text-wrap:pretty}
+.pf-score,.pf-rank,.pf-domain>span:not(:first-child){text-align:right}
+.pf-score b{font:630 22px/1.1 var(--digits);letter-spacing:-.01em;color:var(--blue)}
+.pf-rank b{font:480 15px/1.1 var(--digits);letter-spacing:-.01em;color:var(--sub)}
+.pf-domain :is(.pf-score,.pf-rank) small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){
+ .pf-public{--pad:16px;--gap:12px;--summary:minmax(0,1fr) 76px 54px}
+ .pf-axis{display:none}
+ .pf-domain-row .pf-domain{row-gap:12px;padding-block:15px}
+ .pf-bar{grid-row:2;grid-column:1/-1;height:5px}
+ .pf-score b{font-size:20px}
+}
+@media(max-width:910px){
+ .pf-mast{display:block;padding:20px 0}
+ .pf-sidebar{margin-top:21px;border:none;padding:0;display:grid;grid-template-columns:minmax(320px,1fr) auto;align-items:center;gap:12px 40px}
+ .pf-key{gap:16px;max-width:460px}
+ .pf-tests,.pf-response{grid-column:1/-1;margin:0}
+ .pf-tests{padding-top:13px}
+ .pf-tests+.pf-response{margin-top:-6px}
+ .pf-compare{grid-column:2;grid-row:1;margin:0}
+}
+@media(max-width:655px){
+ .pf-trail{padding-top:14px;font-size:12px;gap:12px}
+ .pf-trail>div{gap:4px}.pf-trail>div>*{height:27px;width:27px}
+ .pf-title{gap:12px;align-items:flex-start}
+ .pf-title .avatar{width:43px;height:43px;font-size:22px}
+ .pf-title h1{font-size:25px}
+ .pf-meta{font-size:12px;gap:4px 8px}
+ .pf-meta span+span{padding-left:8px}
+ .pf-sidebar{display:block}
+ .pf-key{max-width:none;gap:4px}
+ .pf-key small{font-size:12px}
+ .pf-key strong,.pf-key b,.pf-key>div:last-child strong{font-size:24px}
+ .pf-key em{font-size:12px}
+ .pf-tests,.pf-response{margin-top:10px}
+ .pf-tests+.pf-response{margin-top:6px}
+ .pf-compare{margin-top:12px}
+ .pf-section{padding-top:22px}
+ .pf-section-title{gap:9px;margin-bottom:13px}
+ .pf-section-title h2,html[lang=en] .pf-section-title h2{font-size:22px}
+ .pf-note,.pf-guide summary,.pf-guide dd{font-size:13px}
+ .pf-public{--pad:14px;--summary:minmax(0,1fr) 64px 46px}
+ .pf-dname{gap:7px}
+ .pf-dname h3{font-size:14px}
+}
+@media(max-width:380px){
+ .pf-trail{gap:7px;font-size:11px}
+ .pf-title h1{font-size:22px}
+ .pf-key small{font-size:10.5px}
+ .pf-key em{font-size:11px}
+ .pf-key strong,.pf-key b,.pf-key>div:last-child strong{font-size:21px}
+ .pf-public{--pad:11px;--gap:7px;--summary:minmax(0,1fr) 58px 41px}
+ .pf-dname small{font-size:10.5px}
+ .pf-dname{display:block}
+ .pf-section-title{gap:6px}
+ .pf-section-title h2,html[lang=en] .pf-section-title h2{font-size:20px}
+ .pf-guide summary{font-size:12px;gap:3px}
+ .pf-domain .pf-score b{font-size:18px}
+}
+
+/* Common feedback on both templates. A tint marks the hit area, a firmer
+   edge marks selection and a short compression confirms the press. */
+:root{
+ --ease-out:cubic-bezier(.18,.74,.24,1);--respond:185ms;
+ --touch:color-mix(in srgb,var(--blue) 10%,var(--paper));
+ --rim:color-mix(in srgb,var(--blue) 36%,var(--line));
+ --deep:color-mix(in srgb,var(--blue) 82%,var(--ink));
+ --feedback:color var(--respond),background-color var(--respond),border-color var(--respond),box-shadow var(--respond),scale var(--respond) var(--ease-out)
+}
+[data-theme=dark]{--touch:color-mix(in srgb,var(--blue) 15%,var(--paper));--rim:color-mix(in srgb,var(--blue) 46%,var(--line))}
+@media(min-width:901px){
+ #nav{position:relative;isolation:isolate;align-items:center}
+ #nav a{
+  --pad-x:clamp(8px,1vw,14px);
+  padding:0 var(--pad-x);margin-inline:calc(-1 * var(--pad-x));border-radius:28px;height:36px;transition:color .15s,scale .14s
+ }
+ #nav a.active::after{bottom:calc(17px - var(--head)/2);left:var(--pad-x);right:var(--pad-x);border-radius:2px}
+ #nav::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;left:0;width:var(--nav-width,0);height:36px;
+  transform:translateX(var(--nav-x,0)) scale(.96);border-radius:32px;opacity:0;
+  background:var(--touch);box-shadow:inset 0 0 0 1px var(--rim);
+  transition:opacity .14s,transform .16s var(--ease-out),width .16s var(--ease-out)
+ }
+ #nav.pointing::before{transform:translateX(var(--nav-x)) scale(1);opacity:1}
+ #nav:not(.pointing)::before{transition:opacity .12s}
+ #nav:has(a:active)::before{background:color-mix(in srgb,var(--blue) 17%,var(--paper))}
+ #nav a:is(:hover,:focus-visible){color:var(--deep)}
+ #nav a:active{scale:.95}
+}
+@media(max-width:900px){
+ #nav a:is(:hover,:focus-visible,:active){background:var(--touch);box-shadow:inset 0 0 0 1px var(--rim)}
+}
+.menuTools button,#backTop,#backChart,#resetSize,.mix-actions button,.size-key a,#scLink,.pf-trail>a,.pf-guide summary{
+ position:relative;isolation:isolate;transition:color .18s,scale .16s
+}
+.menuTools button::before,#backTop::before,#backChart::before,#resetSize::before,.mix-actions button::before,.size-key a::before,#scLink::before,.pf-trail>a::before,.pf-guide summary::before{
+ content:"";position:absolute;inset:-5px -7px;background:var(--touch);z-index:-1;pointer-events:none;opacity:0;
+ border-radius:7px;box-shadow:inset 0 0 0 1px var(--rim);scale:.94;transition:opacity .18s,scale .21s var(--ease-out)
+}
+.menuTools button::before{inset:0 -5px;border-radius:25px}
+#resetSize::before,.size-key a::before{inset:0;border-radius:3px;box-shadow:0 0 0 4px var(--touch),0 0 0 5px var(--rim)}
+:is(.menuTools button,#backTop,#backChart,#resetSize,.mix-actions button,.size-key a,#scLink,.pf-trail>a,.pf-guide summary):not(:disabled):is(:hover,:focus-visible)::before{opacity:1;scale:1}
+:is(.menuTools button,#backTop,#backChart,#resetSize,.mix-actions button,.size-key a,#scLink,.pf-trail>a,.pf-guide summary):not(:disabled):active{scale:.96}
+/* Selectors and choice buttons have the same hover and focus treatment. */
+:is(#metricBtn,#customBtn,#domainsBtn){color:var(--ink);background:var(--paper);border-color:var(--line)}
+:is(#metricBtn,#customBtn,#domainsBtn) .ico{color:var(--blue)}
+:is(#metricBtn,#customBtn,#domainsBtn)[aria-expanded=true],#customBtn.is-on,#domainsBtn.filtered{
+ color:var(--blue);background:var(--tint);border-color:var(--rim)
+}
+:is(#customBtn,#metricBtn,#domainsBtn,#jevShortcuts button,#pageControl button,#bandSelect>span,#resetSort,.fr-pages button,#duel .dp-swap,.pf-trail>div>a,#sizeLegend .class-tabs button,#domainViews button,.chooser>div button){
+ transition:var(--feedback)
+}
+:is(#customBtn,#metricBtn,#domainsBtn,#jevShortcuts button,#pageControl button,#resetSort,.fr-pages button,#duel .dp-swap,.pf-trail>div>a,#sizeLegend .class-tabs button[aria-pressed=false],#domainViews button,.chooser>div button):not(:disabled):is(:hover,:focus-visible),
+#bandSelect:is(:hover,:focus-within)>span{
+ background:var(--touch);color:var(--deep);border-color:var(--rim);box-shadow:0 0 0 1px var(--rim)
+}
+:is(#customBtn,#metricBtn,#domainsBtn,#jevShortcuts button,#pageControl button,#resetSort,.fr-pages button,#duel .dp-swap,.pf-trail>div>a,#sizeLegend .class-tabs button,#domainViews button,.chooser>div button):not(:disabled):active,
+#bandSelect:active>span{scale:.965;transition-duration:.07s}
+#sizeLegend .class-tabs button[aria-pressed=true]:is(:hover,:focus-visible){background:var(--deep);box-shadow:0 0 0 1px var(--deep)}
+.chooser>button svg:last-child,#bandSelect svg{transition:transform .22s var(--ease-out)}
+.chooser>button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.search{transition:var(--feedback)}
+.search:is(:hover,:focus-within){border-color:var(--rim);box-shadow:0 0 0 1px var(--rim)}
+/* Keep the sort indicator within the header baseline. Only the active heading
+   has a persistent rule, and the direction arrow is paired with its code. */
+#matrix th button{position:relative;transition:color .18s}
+#matrix th button::before{
+ content:"";position:absolute;bottom:0;width:66%;height:2px;border-radius:2px;pointer-events:none;
+ background:var(--rim);opacity:0;transform:scaleX(.25);transition:opacity .16s,transform .24s var(--ease-out)
+}
+#matrix th[aria-sort] button::before{background:var(--blue);opacity:1;transform:scaleX(.78)}
+#matrix th button:is(:hover,:focus-visible){color:var(--deep)}
+#matrix th button:is(:hover,:focus-visible)::before{opacity:1;transform:scaleX(1)}
+#matrix th button:active::before{transform:scaleX(.6);transition-duration:.08s}
+#matrix th .sort-code,#matrix th button .ico{transition:transform .2s var(--ease-out),color .18s}
+#matrix th:not([aria-sort]) button:has(.sort-code)::after,
+#matrix th:is(.hscore,.hsize):not([aria-sort]) button span::after{
+ content:"";position:absolute;width:4px;height:4px;border:solid var(--blue);border-width:0 1.5px 1.5px 0;
+ top:10px;left:calc(50% + 6px);transform:translateY(-3px) rotate(45deg);opacity:0;
+ transition:opacity .18s,transform .2s var(--ease-out)
+}
+#matrix th:is(.hscore,.hsize):not([aria-sort]) button span{position:relative}
+#matrix th:is(.hscore,.hsize):not([aria-sort]) button span::after{top:calc(50% - 4px);left:calc(100% + 5px)}
+#matrix th:not([aria-sort]) button:is(:hover,:focus-visible) .sort-code{transform:translateX(-6px);color:var(--blue)}
+#matrix th:not([aria-sort]) button:is(:hover,:focus-visible)::after,
+#matrix th:not([aria-sort]) button:is(:hover,:focus-visible) span::after{opacity:1;transform:translateY(0) rotate(45deg)}
+#matrix th[aria-sort=descending] button:is(:hover,:focus-visible) .ico{transform:translateY(1px) scale(1.1)}
+#matrix th[aria-sort=ascending] button:is(:hover,:focus-visible) .ico{transform:translateY(-1px) scale(1.1)}
+#matrix .modelLink .avatar{transition:scale .2s var(--ease-out),box-shadow .18s}
+#matrix .modelLink:is(:hover,:focus-visible) .avatar{scale:1.06;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--rim)}
+#matrix .reading{transition:color .16s,background-color .16s;border-radius:6px}
+#matrix .reading:is(:hover,:focus-visible,.reading-open){background:var(--touch);text-decoration:none}
+#matrix .reading:active{background:color-mix(in srgb,var(--blue) 17%,var(--paper))}
+/* Model comparison is a destination, indicated with a travelling arrow. */
+#profile .pf-compare{
+ position:relative;isolation:isolate;overflow:hidden;
+ color:var(--blue);background:var(--tint);border:1px solid var(--rim);border-radius:9px;
+ transition:var(--feedback);padding-inline:32px;min-height:41px;font-weight:600
+}
+#profile .pf-compare::after{
+ content:"";position:absolute;right:17px;width:16px;height:16px;opacity:0;transform:translateX(-9px);
+ background:currentColor;clip-path:polygon(0 45%,76% 45%,43% 12%,51% 4%,100% 50%,51% 96%,43% 88%,76% 55%,0 55%);
+ transition:opacity .17s,transform .27s var(--ease-out)
+}
+#profile .pf-compare:is(:hover,:focus-visible){background:var(--blue);color:var(--paper);border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+#profile .pf-compare:is(:hover,:focus-visible)::after{opacity:1;transform:none}
+#profile .pf-compare:active{scale:.978;transition-duration:.08s}
+
+/* Navigation arrows use the same directional nudge in each section. */
+:is(#pageControl button,.pf-trail>div>a,.fr-pages button) .ico{transition:translate .22s var(--ease-out)}
+:is(#nextPage,.pf-trail>div>a:last-child,.fr-pages button:last-child):is(:hover,:focus-visible):not(:disabled) .ico{translate:1.5px 0}
+:is(#prevPage,.pf-trail>div>a:first-child,.fr-pages button:first-child):is(:hover,:focus-visible):not(:disabled) .ico{translate:-1.5px 0}
+#selection::before,#selection::after{transition:scale .18s var(--ease-out)}
+#scoreNotes summary{transition:color .18s,background-color .18s,box-shadow .18s}
+#scoreNotes summary:is(:hover,:focus-visible){color:var(--deep);background:var(--touch);box-shadow:6px 0 var(--touch),-6px 0 var(--touch)}

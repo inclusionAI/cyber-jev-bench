@@ -1,0 +1,65 @@
+{
+  "edition": "V1.0",
+  "date": "2026-12-25",
+  "tracks": {
+    "text": {
+      "entries": 127,
+      "questions": 92980
+    },
+    "vision": {
+      "entries": 60,
+      "questions": 64414
+    }
+  },
+  "domains": [
+    {
+      "id": "D1",
+      "name": {
+        "en": "Endpoint & Workload Security",
+        "zh": "终端与工作负载安全"
+      }
+    },
+    {
+      "id": "D2",
+      "name": {
+        "en": "Network & Communications Security",
+        "zh": "网络与通信安全"
+      }
+    },
+    {
+      "id": "D3",
+      "name": {
+        "en": "Application Security",
+        "zh": "应用安全"
+      }
+    },
+    {
+      "id": "D4",
+      "name": {
+        "en": "Identity & Access Security",
+        "zh": "身份与访问安全"
+      }
+    },
+    {
+      "id": "D5",
+      "name": {
+        "en": "Software & Supply Chain Security",
+        "zh": "软件与供应链安全"
+      }
+    },
+    {
+      "id": "D6",
+      "name": {
+        "en": "Data Security",
+        "zh": "数据安全"
+      }
+    },
+    {
+      "id": "D7",
+      "name": {
+        "en": "AI Application & Agent Security",
+        "zh": "AI 应用与智能体安全"
+      }
+    }
+  ]
+}
