@@ -91,7 +91,7 @@ class SubmissionTest(unittest.TestCase):
     request = {"track": "text", "model": "1/2", "revision": "1" * 40}
 
     def test_valid_request_only_checks_syntax(self):
-        for track in ("text", "vision"):
+        for track in ("text", "vision", ["text", "vision"], ["vision", "text"]):
             content = json.dumps({**self.request, "track": track})
             output = StringIO()
             with patch("builtins.open", mock_open(read_data=content)), redirect_stdout(output):
@@ -110,6 +110,17 @@ class SubmissionTest(unittest.TestCase):
         self.assertEqual(ex.exception.code, 2)
         self.assertEqual(output.getvalue(), "")
         self.assertIn("error:", errors.getvalue())
+
+    def test_track_is_required(self):
+        self.assert_invalid(json.dumps({"model": "1/2", "revision": "1" * 40}))
+
+    def test_invalid_track_selection(self):
+        for track in (
+            None, "", "both", "text,vision", [], ["text"], ["text", "text"],
+            ["vision", "audio"], ["text", "vision", "text"], ["text", ["vision"]],
+        ):
+            with self.subTest(track=track):
+                self.assert_invalid(json.dumps({**self.request, "track": track}))
 
     def test_invalid_request(self):
         for change in (

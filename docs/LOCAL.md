@@ -51,7 +51,19 @@ To calculate the random baseline with `k` classes and `n` rows, the number of gu
 
 ## Model requests
 
-See [Request a model evaluation](../submissions/README.md) for the metadata format and the offline `check-submission` command.
+See [Request a model evaluation](../submissions/README.md) for the request format and submission channels.
+
+### Optional local validation
+
+To check a request locally, save the JSON object as `work/request.json` in UTF-8. Run this command from the repository root.
+
+```sh
+python3 -m cyber_jev_bench check-submission work/request.json
+```
+
+A successful check returns `"valid": true` and `"submitted": false`. The checker validates the fields and their format offline. It does not verify model access, submit a request or run an evaluation.
+
+Each part of the model ID can contain 1–96 ASCII letters, digits, underscores, dots or hyphens. It must begin and end with a letter, digit or underscore. The checker rejects consecutive dots, consecutive hyphens and IDs ending in `.git`.
 
 ## Python API and tests
 

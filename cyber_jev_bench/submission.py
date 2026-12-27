@@ -21,11 +21,11 @@ def check_submission(stream: TextIO) -> None:
     try:
         request = json.load(stream, object_pairs_hook=_unique_fields)
     except RecursionError as error:
-        raise ValueError("expected a flat JSON object") from error
+        raise ValueError("request is nested too deeply") from error
     if not isinstance(request, dict) or request.keys() != {"track", "model", "revision"}:
         raise ValueError("expected a JSON object with exactly track, model and revision")
-    if request["track"] not in ("text", "vision"):
-        raise ValueError("track must be text or vision")
+    if request["track"] not in ("text", "vision", ["text", "vision"], ["vision", "text"]):
+        raise ValueError('track must be "text", "vision" or an array containing both exactly once')
     model = request["model"]
     if (
         not isinstance(model, str)
