@@ -16,9 +16,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench">交互榜单</a></strong> &nbsp;·&nbsp;
-  <a href="#本地运行">本地运行</a> &nbsp;·&nbsp;
-  <a href="../README.md">English</a>
+  <strong><a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench">交&NoBreak;互&NoBreak;榜&NoBreak;单</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="../submissions/README.md">申&NoBreak;请&NoBreak;评&NoBreak;测</a></strong>
+  &nbsp;&nbsp;
+  <a href="#本地运行">本&NoBreak;地&NoBreak;运&NoBreak;行</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="../README.md">English</a>
 </p>
 
 <p align="center">仓库提供交互榜单、汇总成绩和离&NoBreak;线&NoBreak;计&NoBreak;分&NoBreak;工&NoBreak;具。<br>评测题目、标准答案和逐题预测均保密。</p>
@@ -30,9 +30,9 @@
 <div align="center">
 
 | 榜单 | 参评模型 | 评测题量 |
-| :--- | ---: | ---: |
-| [**文本**](../data/leaderboard/text.jsonl) | 127 | 92,980 |
-| [**视觉**](../data/leaderboard/vision.jsonl) | 60 | 64,414 |
+| :---: | :---: | :---: |
+| **文本** | 127 | 92,980 |
+| **视觉** | 60 | 64,414 |
 
 </div>
 
@@ -100,6 +100,13 @@ python3 scripts/verify_hub.py --site dist/site
 
 [构建指南](RELEASE.md)还介绍了如何生成和校验适用于静态托管的单文件网页。
 
+## 申请模型评测
+
+可申请**文本**、**视觉**或两个赛道的评测。<br>
+通过 GitHub Issues、GitHub Pull Requests 或 Hugging Face 讨论区提交即可。
+
+**[查看评测申请指南与模板 →](../submissions/README.md)**
+
 ## 许可范围
 
 cyber-jev-bench 的源代码（包括榜单网页界面、构建与验证脚本、离线计分工具）、项目文档和已发布的榜单汇总成绩（包括嵌入网站的副本）采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](../LICENSE)。在遵守该源码可用许可证条款的前提下，允许使用、修改、再分发、在本地计分及引用汇总成绩。
@@ -108,15 +115,13 @@ cyber-jev-bench 的源代码（包括榜单网页界面、构建与验证脚本�
 
 <h2 align="center">项目与社区</h2>
 
-<p align="center">可通过以下任一平台<a href="../submissions/README.md">申请模型评测</a>、提问或反馈。</p>
-
 <p align="center">
-  <a href="https://github.com/inclusionAI/cyber-jev-bench/issues"><picture>
+  <a href="https://github.com/inclusionAI/cyber-jev-bench"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="../web/assets/github-white.svg">
     <img src="../web/assets/github-black.svg" width="20" height="20" align="middle" alt="">
   </picture>&nbsp;<strong>GitHub</strong></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench/discussions"><img src="../web/assets/huggingface.svg" width="21" height="21" align="middle" alt="">&nbsp;<strong>Hugging Face</strong></a>
+  <a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench/discussions" title="Hugging Face 讨论区"><img src="../web/assets/huggingface.svg" width="21" height="21" align="middle" alt="">&nbsp;<strong>Hugging&nbsp;Face</strong></a>
 </p>
 
 <p align="center">

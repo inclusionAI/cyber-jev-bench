@@ -16,9 +16,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench">Leaderboard</a></strong> &nbsp;·&nbsp;
-  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="docs/README.zh-CN.md">简体中文</a>
+  <strong><a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench">Leaderboard</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="submissions/README.md">Submit&nbsp;a&nbsp;Model</a></strong>
+  &nbsp;&nbsp;
+  <a href="#quick-start">Quick&nbsp;Start</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="docs/README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>
 </p>
 
 <p align="center">This repository includes the interactive leaderboards, aggregate results and offline scoring tools.<br>Evaluation items, answer keys and individual predictions remain private.</p>
@@ -30,9 +30,9 @@
 <div align="center">
 
 | Track | Ranked models | Questions evaluated |
-| :--- | ---: | ---: |
-| [**Text**](data/leaderboard/text.jsonl) | 127 | 92,980 |
-| [**Vision**](data/leaderboard/vision.jsonl) | 60 | 64,414 |
+| :---: | :---: | :---: |
+| **Text** | 127 | 92,980 |
+| **Vision** | 60 | 64,414 |
 
 </div>
 
@@ -100,6 +100,13 @@ Open `dist/site/index.html` in a browser. Switch between English and Simplified 
 
 The [build guide](docs/RELEASE.md) also covers building and verifying a standalone HTML file for static hosting.
 
+## Submit a Model
+
+Choose **Text**, **Vision** or both for your evaluation.<br>
+Submit your request through GitHub Issues, GitHub Pull Requests or Hugging&nbsp;Face&nbsp;Discussions.
+
+**[View the submission guide and template →](submissions/README.md)**
+
 ## License
 
 The cyber-jev-bench source code (the leaderboard web interface, build and verification scripts, and offline scoring tools), project documentation, and published leaderboard aggregate results (including copies embedded in the website) are licensed under the [MIT + NO CLAUDE license (MITNC-1.0)](LICENSE). This source-available license permits use, modification, redistribution, local scoring, and citation of the aggregate results subject to its terms.
@@ -108,15 +115,13 @@ This release grants no separate license for brand assets. Fonts and third-party 
 
 <h2 align="center">Project &amp; Community</h2>
 
-<p align="center">Use either platform to <a href="submissions/README.md">request a model evaluation</a>, ask a question or report an issue.</p>
-
 <p align="center">
-  <a href="https://github.com/inclusionAI/cyber-jev-bench/issues"><picture>
+  <a href="https://github.com/inclusionAI/cyber-jev-bench"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="web/assets/github-white.svg">
     <img src="web/assets/github-black.svg" width="20" height="20" align="middle" alt="">
   </picture>&nbsp;<strong>GitHub</strong></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench/discussions"><img src="web/assets/huggingface.svg" width="21" height="21" align="middle" alt="">&nbsp;<strong>Hugging Face</strong></a>
+  <a href="https://huggingface.co/spaces/inclusionAI/cyber-jev-bench/discussions" title="Hugging Face Discussions"><img src="web/assets/huggingface.svg" width="21" height="21" align="middle" alt="">&nbsp;<strong>Hugging&nbsp;Face</strong></a>
 </p>
 
 <p align="center">

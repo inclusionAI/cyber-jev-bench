@@ -92,14 +92,16 @@ class SubmissionTest(unittest.TestCase):
 
     def test_valid_request_only_checks_syntax(self):
         for track in ("text", "vision", ["text", "vision"], ["vision", "text"]):
-            content = json.dumps({**self.request, "track": track})
-            output = StringIO()
-            with patch("builtins.open", mock_open(read_data=content)), redirect_stdout(output):
-                self.assertEqual(main(["check-submission", "request.json"]), 0)
-            self.assertEqual(
-                json.loads(output.getvalue()),
-                {"official": False, "valid": True, "submitted": False},
-            )
+            for request in ({"model": "1/2"}, self.request):
+                with self.subTest(track=track, pinned="revision" in request):
+                    content = json.dumps({**request, "track": track})
+                    output = StringIO()
+                    with patch("builtins.open", mock_open(read_data=content)), redirect_stdout(output):
+                        self.assertEqual(main(["check-submission", "request.json"]), 0)
+                    self.assertEqual(
+                        json.loads(output.getvalue()),
+                        {"official": False, "valid": True, "submitted": False},
+                    )
 
     def assert_invalid(self, content):
         output, errors = StringIO(), StringIO()
@@ -111,8 +113,20 @@ class SubmissionTest(unittest.TestCase):
         self.assertEqual(output.getvalue(), "")
         self.assertIn("error:", errors.getvalue())
 
-    def test_track_is_required(self):
-        self.assert_invalid(json.dumps({"model": "1/2", "revision": "1" * 40}))
+    def test_required_fields_and_unknown_keys(self):
+        for request in (
+            {"model": "1/2"}, {"track": "text"},
+            {"model": "1/2", "revision": "1" * 40},
+            {"track": "text", "revision": "1" * 40},
+            {"track": "text", "model": "1/2", "extra": 1},
+        ):
+            with self.subTest(request=request):
+                self.assert_invalid(json.dumps(request))
+
+    def test_revision_must_be_a_full_commit_id_when_present(self):
+        for revision in (None, "", "main", "v1.0", "1" * 39, "1" * 41, "z" * 40, 1):
+            with self.subTest(revision=revision):
+                self.assert_invalid(json.dumps({**self.request, "revision": revision}))
 
     def test_invalid_track_selection(self):
         for track in (
@@ -129,8 +143,6 @@ class SubmissionTest(unittest.TestCase):
             {"model": "1/2?3"},
             {"model": "1/2\n"},
             {"model": "1" * 97 + "/2"},
-            {"revision": "1" * 39},
-            {"revision": 1},
             {"extra": 1},
         ):
             with self.subTest(change=change):

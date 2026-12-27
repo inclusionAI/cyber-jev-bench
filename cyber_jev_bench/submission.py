@@ -22,8 +22,10 @@ def check_submission(stream: TextIO) -> None:
         request = json.load(stream, object_pairs_hook=_unique_fields)
     except RecursionError as error:
         raise ValueError("request is nested too deeply") from error
-    if not isinstance(request, dict) or request.keys() != {"track", "model", "revision"}:
-        raise ValueError("expected a JSON object with exactly track, model and revision")
+    if not isinstance(request, dict) or request.keys() not in (
+        {"track", "model"}, {"track", "model", "revision"}
+    ):
+        raise ValueError("expected a JSON object with track, model and optionally revision")
     if request["track"] not in ("text", "vision", ["text", "vision"], ["vision", "text"]):
         raise ValueError('track must be "text", "vision" or an array containing both exactly once')
     model = request["model"]
@@ -36,6 +38,7 @@ def check_submission(stream: TextIO) -> None:
         or model.lower().endswith(".git")
     ):
         raise ValueError("expected a public model ID in owner/model format")
-    revision = request["revision"]
-    if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
-        raise ValueError("revision must be a full 40-digit hexadecimal Git commit ID")
+    if "revision" in request:
+        revision = request["revision"]
+        if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
+            raise ValueError("revision must be a full 40-digit hexadecimal Git commit ID")
