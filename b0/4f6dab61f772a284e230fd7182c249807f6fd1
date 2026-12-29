@@ -1,0 +1,29 @@
+tests/test_ranking_url.py
+  s_cbab73b50d18a0::t_48732e6172f9ac 124,137-138,141-145,152
+  s_cbab73b50d18a0::t_879c0cc2f7a690 120-123,125-136,139-140,146-151,153-163,166-172,192-196
+web/space.js
+  s_cbab73b50d18a0::t_5b209e6bc9e890 99
+web/assets/home.js
+  s_cbab73b50d18a0::t_5b209e6bc9e890 761-766
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "b04f6dab61f772a284e230fd7182c249807f6fd1",
+  "prompts": {},
+  "sessions": {
+    "s_cbab73b50d18a0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba8e-5621-78d2-b5e9-02754398b58e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "AnXY02 <anxy@zju.edu.cn>"
+    }
+  },
+  "trace_turns": {
+    "t_48732e6172f9ac": 8,
+    "t_5b209e6bc9e890": 8,
+    "t_879c0cc2f7a690": 8
+  }
+}
