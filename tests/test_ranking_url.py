@@ -117,8 +117,59 @@ for(const lang of ['en','zh']){
 """
 
 
+# Run the Space router without the embedded renderer, or just the multi-page
+# initializer. Change the URL between validation and the first animation frame.
+SCROLL = """
+const assert = require('node:assert/strict');
+const anchors=['results','frontier','compare','domains','scoring','inside'];
+function firstScroll(hash, missing=false) {
+  const location=new URL('file:///index.html'+hash), frames=[], calls=[];
+  const skip=()=>{}, requestAnimationFrame=fn=>frames.push(fn);
+  const history={replaceState:skip};
+  const window={
+    requestAnimationFrame,addEventListener:skip,ResizeObserver:class{},IntersectionObserver:class{},
+    scrollTo:({top,behavior})=>calls.push([top,behavior])
+  };
+  const document={
+    body:{dataset:{},replaceChildren:skip},addEventListener:skip,
+    querySelector:()=>({content:{cloneNode:skip}}),
+    getElementById(id){
+      if(missing&&id==='inside')return null;
+      return {addEventListener:skip,scrollIntoView:({behavior})=>calls.push([id,behavior])};
+    }
+  };
+  const $=id=>{
+    assert.ok(!anchors.includes(id),'Use getElementById directly for URL-derived sections');
+    return document.getElementById(id);
+  };
+  const drawBenchmark=skip, initialSize=skip, refreshSite=skip,
+        wireSizeLegend=skip, wireMix=skip, listen=skip, searchHint=skip, wireChart=skip, wireScores=skip;
+  // __ENTRY__
+  location.hash='#unlisted';
+  frames.forEach(fn=>fn());
+  return calls;
+}
+for(const id of anchors){
+  const expected=[id,'instant'];
+  assert.deepEqual(firstScroll('#'+id),space?[expected,expected]:[expected]);
+}
+assert.deepEqual(firstScroll('#inside',true),[]);
+for(const hash of ['','#unknown','#ranking','#updates','#models/text/karpo-31b.html']){
+  assert.deepEqual(firstScroll(hash),space?[[0,'instant'],[0,'instant']]:[]);
+}
+if(space)assert.deepEqual(firstScroll('#compare?lang=zh'),[['compare','instant'],['compare','instant']]);
+"""
+
+
 @unittest.skipUnless(shutil.which("node"), "Node.js is optional for the UI regression test")
 class RankingURLTest(unittest.TestCase):
+    def test_initial_section_scroll(self):
+        home = function(build_site.text("assets/home.js"), "initHome") + "\ninitHome();"
+        for space, entry in ((False, home), (True, build_site.text("space.js"))):
+            with self.subTest(space=space):
+                js = f"const space={str(space).lower()};\n" + SCROLL.replace("// __ENTRY__", entry)
+                self.check_js(js)
+
     def test_restore_and_reapply_weights(self):
         self.run_js(ACTIONS, ("setMetric", "applyMix", "writeMix", "queryForPage", "viewQuery", "syncView"))
 
@@ -138,5 +189,8 @@ class RankingURLTest(unittest.TestCase):
                 router = source[source.index("const sections="):source.index("const pageTemplates=")] if space else ""
                 code = "\n".join(function(source, name) for name in names)
                 js = f"const space={str(space).lower()};\n{router}\n{SETUP}\n{code}\n{actions}"
-                result = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, timeout=10)
-                self.assertEqual(result.returncode, 0, result.stderr)
+                self.check_js(js)
+
+    def check_js(self, js):
+        result = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)

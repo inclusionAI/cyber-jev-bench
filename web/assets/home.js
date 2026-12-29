@@ -758,7 +758,12 @@ function initHome(){
  });
  listen(window,'scroll',()=>{hideTip();cancelAnimationFrame(lastScroll);lastScroll=requestAnimationFrame(navStatus)},{passive:true});
  wireChart();wireScores();
- if(['#results','#frontier','#compare','#domains','#scoring','#inside'].includes(location.hash))requestAnimationFrame(()=>$(location.hash.slice(1)).scrollIntoView({behavior:'instant'}));
+ const initialHash=location.hash;
+ if(['#results','#frontier','#compare','#domains','#scoring','#inside'].includes(initialHash)){
+  requestAnimationFrame(()=>{
+   document.getElementById(initialHash.slice(1))?.scrollIntoView({behavior:'instant'});
+  });
+ }
 }
 
 // A class is a fixed population, even when a filter narrows the table.

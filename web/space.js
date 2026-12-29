@@ -96,7 +96,7 @@ function mount(page,snapshot){
       const place=()=>{
         if(Number.isFinite(y))window.scrollTo({top:y,behavior:'instant'});
         else if(page.id||section==='ranking'||section==='updates')window.scrollTo({top:0,behavior:'instant'});
-        else $(section)?.scrollIntoView({behavior:'instant'});
+        else document.getElementById(section)?.scrollIntoView({behavior:'instant'});
       };
       place();requestAnimationFrame(place);
     }
